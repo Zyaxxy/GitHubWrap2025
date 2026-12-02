@@ -8,9 +8,13 @@ module.exports = {
     theme: {
         extend: {
             colors: {
-                'mixtape-black': '#000000',
-                'mixtape-surface': '#121212',
+                'mixtape-black': '#050507',
+                'mixtape-surface': '#111116',
                 'accent-green': '#1DB954',
+                'accent-lime': '#A3FF12',
+                'accent-cyan': '#00F0FF',
+                'accent-violet': '#8B5CF6',
+                'accent-magenta': '#FF2E93',
                 'accent-rose': '#EE3124',
                 'accent-pink': '#FFB5B5',
                 'accent-blue': '#2E77D0',
