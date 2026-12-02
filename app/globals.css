@@ -11,9 +11,13 @@
   --font-sans: var(--font-space-grotesk);
   --font-mono: var(--font-dm-mono);
 
-  --color-mixtape-black: #000000;
-  --color-mixtape-surface: #121212;
+  --color-mixtape-black: #050507;
+  --color-mixtape-surface: #111116;
   --color-accent-green: #1DB954;
+  --color-accent-lime: #A3FF12;
+  --color-accent-cyan: #00F0FF;
+  --color-accent-violet: #8B5CF6;
+  --color-accent-magenta: #FF2E93;
   --color-accent-rose: #EE3124;
   --color-accent-pink: #FFB5B5;
   --color-accent-blue: #2E77D0;
@@ -21,74 +25,42 @@
   --background-image-noise: url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22 opacity=%221%22/%3E%3C/svg%3E');
 
   --color-sidebar-ring: var(--sidebar-ring);
-
   --color-sidebar-border: var(--sidebar-border);
-
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-
   --color-sidebar-accent: var(--sidebar-accent);
-
   --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-
   --color-sidebar-primary: var(--sidebar-primary);
-
   --color-sidebar-foreground: var(--sidebar-foreground);
-
   --color-sidebar: var(--sidebar);
-
   --color-chart-5: var(--chart-5);
-
   --color-chart-4: var(--chart-4);
-
   --color-chart-3: var(--chart-3);
-
   --color-chart-2: var(--chart-2);
-
   --color-chart-1: var(--chart-1);
-
   --color-ring: var(--ring);
-
   --color-input: var(--input);
-
   --color-border: var(--border);
-
   --color-destructive: var(--destructive);
-
   --color-accent-foreground: var(--accent-foreground);
-
   --color-accent: var(--accent);
-
   --color-muted-foreground: var(--muted-foreground);
-
   --color-muted: var(--muted);
-
   --color-secondary-foreground: var(--secondary-foreground);
-
   --color-secondary: var(--secondary);
-
   --color-primary-foreground: var(--primary-foreground);
-
   --color-primary: var(--primary);
-
   --color-popover-foreground: var(--popover-foreground);
-
   --color-popover: var(--popover);
-
   --color-card-foreground: var(--card-foreground);
-
   --color-card: var(--card);
-
   --radius-sm: calc(var(--radius) - 4px);
-
   --radius-md: calc(var(--radius) - 2px);
-
-  --radius-lg: var(--radius);
-
+  --radius-lg: calc(var(--radius));
   --radius-xl: calc(var(--radius) + 4px);
 }
 
 body {
-  background-color: #000000;
+  background-color: #050507;
   color: #ffffff;
   overflow-x: hidden;
 }
@@ -97,15 +69,27 @@ body {
   box-shadow: 8px 8px 0px 0px rgba(255, 255, 255, 1);
 }
 
+.sticker-shadow-lime {
+  box-shadow: 8px 8px 0px 0px #A3FF12;
+}
+
+.sticker-shadow-cyan {
+  box-shadow: 8px 8px 0px 0px #00F0FF;
+}
+
+.sticker-shadow-magenta {
+  box-shadow: 8px 8px 0px 0px #FF2E93;
+}
+
 .scanline {
   width: 100%;
   height: 100px;
   z-index: 10;
-  background: linear-gradient(0deg, rgba(0, 0, 0, 0) 0%, rgba(255, 255, 255, 0.2) 50%, rgba(0, 0, 0, 0) 100%);
-  opacity: 0.1;
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0) 0%, rgba(0, 240, 255, 0.16) 50%, rgba(0, 0, 0, 0) 100%);
+  opacity: 0.14;
   position: absolute;
   bottom: 100%;
-  animation: scanline 10s linear infinite;
+  animation: scanline 9s linear infinite;
   pointer-events: none;
 }
 
@@ -119,7 +103,7 @@ body {
   }
 }
 
-/* --- FUNKY ANIMATIONS --- */
+/* --- 2026 FUNKY ANIMATIONS --- */
 
 @keyframes glitch-skew {
   0% { transform: skew(0deg); }
@@ -146,16 +130,27 @@ body {
 
 @keyframes pulse-neon {
   0%, 100% {
-    box-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px #ff00de, 0 0 20px #ff00de, 0 0 35px #ff00de;
+    box-shadow: 0 0 5px #fff, 0 0 12px #00F0FF, 0 0 24px #FF2E93;
   }
   50% {
-    box-shadow: 0 0 2px #fff, 0 0 5px #fff, 0 0 7px #ff00de, 0 0 10px #ff00de, 0 0 17px #ff00de;
+    box-shadow: 0 0 2px #fff, 0 0 6px #A3FF12, 0 0 14px #8B5CF6;
   }
 }
 
 .neon-border {
   border: 2px solid #fff;
-  animation: pulse-neon 1.5s infinite alternate;
+  animation: pulse-neon 1.8s infinite alternate;
+}
+
+@keyframes holo-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-holo {
+  background-size: 200% 200%;
+  animation: holo-shift 5s ease infinite;
 }
 
 .marquee-container {
@@ -166,6 +161,11 @@ body {
 .marquee-content {
   display: inline-block;
   animation: marquee 20s linear infinite;
+}
+
+.animate-marquee {
+  display: inline-block;
+  animation: marquee 14s linear infinite;
 }
 
 @keyframes marquee {

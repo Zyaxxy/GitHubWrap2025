@@ -18,10 +18,20 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "GitWrapped 2025: The Roast",
-  description: "GitWrapped 2025: The Roast",
+  title: "GitWrapped 2026: The Roast",
+  description: "Your 2026 GitHub year in review—commit therapy, repo graveyard, coding rhythm, and a downloadable holographic trading card.",
   icons: {
     icon: "/favicon.svg",
+  },
+  openGraph: {
+    title: "GitWrapped 2026: The Roast",
+    description: "Get roasted on your 2026 commits, languages, Friday deploys, and vibe-coding score.",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "GitWrapped 2026: The Roast",
+    description: "Get roasted on your 2026 GitHub history and download your 2026 developer trading card.",
   },
 };
 
